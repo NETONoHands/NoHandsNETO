@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+:root {
+  /* Fonts */
+  --font-sans: Sansation, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), Courier, monospace;
+
+  /* Theme Colors - Cyberpunk/Gamer Dark Mode (Standard) */
+  --bg-primary: #08090f;     /* Deep space black */
+  --bg-secondary: #11131c;   /* Dark navy gray */
+  --bg-tertiary: #1b1e2c;    /* Card background */
+  
+  --text-primary: #ffffff;   /* Pure white */
+  --text-secondary: #b8bdd0; /* Crisp blue-gray text */
+  --text-muted: #747b93;     /* Muted gray text */
+
+  /* Neon Accents (high-contrast passing where text is placed) */
+  --accent-primary: #a855f7;    /* Vibrant neon purple */
+  --accent-secondary: #06b6d4;  /* Glowing cyan */
+  --accent-tertiary: #ec4899;   /* Neon magenta/pink */
+  
+  /* Semi-transparent Glassmorphism elements */
+  --glass-bg: rgba(17, 19, 28, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(168, 85, 247, 0.15); /* Purple tint border */
+
+  /* Glowing and Shadow effects */
+  --glow-purple: 0 0 15px rgba(168, 85, 247, 0.4);
+  --glow-cyan: 0 0 15px rgba(6, 182, 212, 0.4);
+  --glow-button: 0 4px 20px rgba(168, 85, 247, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+
+  /* Layout and Spacing */
+  --container-max-width: 1200px;
+  --header-height: 80px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions & Micro-interactions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Accessibility Ring Defaults */
+  --focus-outline: 3px solid var(--accent-secondary);
+  --focus-offset: 3px;
+
+  /* Scaling factor for text-resizer accessibility toolbar */
+  --text-scale: 1.0;
+}
+
+/* High Contrast Accessibility Theme Overrides */
+html.high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-tertiary: #121212;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #e0e0e0;
+  
+  --accent-primary: #ffff00;   /* Pure yellow for ultimate visibility */
+  --accent-secondary: #00ffff; /* Pure cyan */
+  --accent-tertiary: #ff00ff;  /* Pure magenta */
+
+  --glass-bg: #000000;
+  --glass-border: #ffffff;
+  --card-border: #ffffff;
+
+  --glow-purple: none;
+  --glow-cyan: none;
+  --glow-button: none;
+  
+  --focus-outline: 4px solid #ffff00;
+  --focus-offset: 4px;
+}
+
+/* Reduced Motion Mode Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0s !important;
+    --transition-normal: 0s !important;
+    --transition-slow: 0s !important;
+  }
+}
+
+html.reduced-motion {
+  --transition-fast: 0s !important;
+  --transition-normal: 0s !important;
+  --transition-slow: 0s !important;
+}

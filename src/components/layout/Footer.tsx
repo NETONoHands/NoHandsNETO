@@ -55,6 +55,9 @@ export default function Footer() {
               <Link href="/">Home</Link>
             </li>
             <li className={styles.linkItem}>
+              <Link href="/servicos">Serviços &amp; Consultoria</Link>
+            </li>
+            <li className={styles.linkItem}>
               <Link href="/quem">Quem?</Link>
             </li>
             <li className={styles.linkItem}>

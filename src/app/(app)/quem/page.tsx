@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import styles from "./quem.module.css";
 
 export const metadata = {
@@ -192,6 +193,19 @@ export default function Quem() {
           para comunidades periféricas do Brasil. Acreditamos que a tecnologia deve ser democratizada e debatida
           de forma aberta, rompendo barreiras sociais e geográficas.
         </p>
+      </section>
+
+      <section aria-labelledby="services-cta-title" style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "4rem", marginBottom: "2rem" }}>
+        <div className="glow-card" style={{ textAlign: "center", padding: "3rem 2rem", display: "flex", flexDirection: "column", alignItems: "center", gap: "1.5rem" }}>
+          <h2 id="services-cta-title" style={{ fontSize: "2rem", margin: 0 }}>Precisa de Ajuda com Seu Setup ou Automação?</h2>
+          <p style={{ color: "var(--text-secondary)", maxWidth: "650px", margin: 0, fontSize: "1.1rem" }}>
+            Além da produção de conteúdo e ativismo, ofereço consultorias de acessibilidade web, aulas particulares de inglês e otimização profissional de transmissões (OBS + Streamer.bot).
+          </p>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
+            <Link className="btn-primary" href="/servicos">Ver Tabela de Serviços &amp; Pacotes</Link>
+            <Link className="btn-secondary" href="/contato">Entrar em Contato</Link>
+          </div>
+        </div>
       </section>
     </div>
   );

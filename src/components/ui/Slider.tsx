@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useAccessibility } from "../layout/AccessibilityProvider";
 import styles from "./Slider.module.css";
@@ -174,13 +175,20 @@ export default function Slider() {
               {/* Fallback gradients / Imagem de Fundo adaptada */}
               <div
                 className={styles.slideBg}
-                style={{ 
-                  backgroundImage: slide.bgImage ? `url(${slide.bgImage})` : slide.bgGradient,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  opacity: slide.bgImage ? 0.3 : 1 // Deixa a imagem de fundo mais escura para o texto ser legível
-                }}
-              />
+                style={{ backgroundImage: slide.bgGradient, opacity: slide.bgImage ? 0.3 : 1 }}
+              >
+                {isActive && slide.bgImage && (
+                  <Image
+                    src={slide.bgImage}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    loading="eager"
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    style={{ objectFit: "cover" }}
+                  />
+                )}
+              </div>
 
               <div className={styles.contentContainer} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2rem' }}>
                 <div className={styles.contentCard}>
@@ -197,12 +205,15 @@ export default function Slider() {
                 </div>
 
                 {/* Renderização da Imagem de Detalhe */}
-                {slide.detailImage && (
+                {isActive && slide.detailImage && (
                   <div style={{ zIndex: 1, display: 'flex', justifyContent: 'center' }}>
-                    <img 
-                      src={slide.detailImage} 
-                      alt={`Imagem ilustrativa: ${slide.title}`} 
-                      style={{ maxHeight: '350px', width: 'auto', objectFit: 'contain' }}
+                    <Image
+                      src={slide.detailImage}
+                      alt={`Imagem ilustrativa: ${slide.title}`}
+                      width={slide.id === 3 ? 280 : 350}
+                      height={350}
+                      loading="eager"
+                      style={{ maxHeight: "350px", maxWidth: "100%", width: "auto", objectFit: "contain" }}
                     />
                   </div>
                 )}

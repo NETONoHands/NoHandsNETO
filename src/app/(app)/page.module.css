@@ -4,6 +4,100 @@
   width: 100%;
 }
 
+.hero {
+  position: relative;
+}
+
+.heroOverlay {
+  position: absolute;
+  z-index: 3;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.liveBadge {
+  align-self: flex-start;
+  color: var(--text-primary);
+  background: #991b1b;
+  border-radius: var(--radius-full);
+  padding: 0.35rem 0.85rem;
+  font-weight: 700;
+}
+
+.liveAlert, .servicesLink {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1025px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.serviceCard:hover, .serviceCard:focus-within {
+  border-color: var(--accent-secondary);
+  box-shadow: var(--glow-cyan);
+}
+
+.serviceCard h3, .serviceCard p {
+  margin: 0;
+}
+
+.serviceCard a {
+  margin-top: auto;
+}
+
+.serviceBadge {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--accent-secondary);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.apoiaBanner {
+  margin-top: 2rem;
+  padding: 2.5rem;
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15)), var(--bg-secondary);
+}
+
+.apoiaBanner h3 {
+  margin-top: 1rem;
+}
+
 .section {
   padding: 5rem 0;
   border-bottom: 1px solid var(--glass-border);

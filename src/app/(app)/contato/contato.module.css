@@ -112,6 +112,20 @@
   margin-top: 0.25rem;
 }
 
+.submitError {
+  color: var(--text-primary);
+  border: 1px solid var(--accent-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 /* Success Card Banner */
 .successBanner {
   background-color: rgba(0, 177, 89, 0.1);

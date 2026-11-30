@@ -1,0 +1,56 @@
+.page {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.intro {
+  max-width: 720px;
+}
+
+.section {
+  padding-top: 3rem;
+}
+
+.tableWrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  background: var(--bg-secondary);
+  text-align: left;
+}
+
+.table caption {
+  padding: 1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  text-align: left;
+}
+
+.table th, .table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+  vertical-align: middle;
+}
+
+.table thead {
+  background: var(--bg-tertiary);
+}
+
+.table ul, .list {
+  padding-left: 1.25rem;
+}
+
+.list {
+  margin-bottom: 1rem;
+}
+
+.note {
+  margin-top: 1rem;
+}

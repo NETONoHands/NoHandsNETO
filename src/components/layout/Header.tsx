@@ -13,9 +13,9 @@ export default function Header() {
 
   // Fetch live status on mount
   useEffect(() => {
-    getLiveStatus().then((status) => {
-      setLiveInfo(status);
-    });
+    getLiveStatus()
+      .then((status) => setLiveInfo(status))
+      .catch((error) => console.error("Erro ao verificar status da live no cabeçalho:", error));
   }, []);
 
   // Prevent scrolling when mobile menu is open
@@ -32,6 +32,7 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", path: "/" },
+    { name: "Serviços", path: "/servicos" },
     { name: "Quem?", path: "/quem" },
     { name: "Conteúdo", path: "/conteudo" },
     { name: "Portfólio", path: "/portfolio" },

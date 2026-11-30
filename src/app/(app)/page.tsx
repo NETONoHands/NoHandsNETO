@@ -2,33 +2,72 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LiveStatus, getLiveStatus, getProjects } from "../services/api";
+import { LiveStatus, Project, getLiveStatus, getProjects } from "../services/api";
+import { whatsappLink } from "../services/contact";
 import Slider from "../components/ui/Slider";
 import AgendaLives from "../components/ui/AgendaLives";
 import Accordion from "../components/ui/Accordion";
 import ProjectCard from "../components/ui/ProjectCard";
+import { LivePlayerSkeleton, ProjectCardSkeleton } from "../components/ui/Skeletons";
 import styles from "./page.module.css";
+
+function youtubeVideoId(liveUrl?: string): string | null {
+  if (!liveUrl) return null;
+  try {
+    const url = new URL(liveUrl);
+    if (url.hostname !== "youtube.com" && url.hostname !== "www.youtube.com") return null;
+    return url.searchParams.get("v");
+  } catch (error) {
+    console.error("URL da live do YouTube inválida:", error);
+    return null;
+  }
+}
 
 export default function Home() {
   const [liveInfo, setLiveInfo] = useState<LiveStatus | null>(null);
+  const [embedHost, setEmbedHost] = useState("");
+  const [liveError, setLiveError] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const fetchStatus = async () => {
-      const status = await getLiveStatus();
-      setLiveInfo(status);
+      try {
+        const status = await getLiveStatus();
+        if (active) {
+          setLiveInfo(status);
+          setEmbedHost(window.location.hostname);
+          setLiveError(false);
+        }
+      } catch (error) {
+        console.error("Erro ao verificar status da live:", error);
+        if (active) {
+          setLiveInfo(null);
+          setLiveError(true);
+        }
+      }
     };
     fetchStatus();
 
     const interval = setInterval(fetchStatus, 60000);
-    return () => clearInterval(interval);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
   }, []);
 
-  const [featuredProjects, setFeaturedProjects] = useState<any[]>([]);
+  const [featuredProjects, setFeaturedProjects] = useState<Project[] | null>(null);
+  const [projectsError, setProjectsError] = useState(false);
+  const videoId = liveInfo?.platform === "YouTube" ? youtubeVideoId(liveInfo.liveUrl) : null;
 
   useEffect(() => {
     const fetchProjects = async () => {
-      const allProjects = await getProjects();
-      setFeaturedProjects(allProjects.slice(0, 3));
+      try {
+        const allProjects = await getProjects();
+        setFeaturedProjects(allProjects.slice(0, 3));
+      } catch (error) {
+        console.error("Erro ao carregar projetos em destaque:", error);
+        setProjectsError(true);
+      }
     };
     fetchProjects();
   }, []);
@@ -40,8 +79,12 @@ export default function Home() {
         NoHandsNETO - Hub de Tecnologia, Lives e Acessibilidade nos Games
       </h1>
 
-      {/* Hero Carousel Banner Section */}
-      <Slider />
+      <div className={styles.hero}>
+        <Slider />
+        <p className={styles.heroOverlay}>
+          Tecnologia, Acessibilidade e Conteúdo Sem Barreiras
+        </p>
+      </div>
 
       {/* Lives & Agenda Section */}
       <section className={styles.section} aria-labelledby="home-lives-title">
@@ -50,10 +93,24 @@ export default function Home() {
             Agenda & Transmissões
           </h2>
 
-          {liveInfo && liveInfo.isLive ? (
+          {liveError ? (
+            <>
+              <p role="status">Não foi possível verificar o status das lives. Confira a agenda ou visite o canal para saber se há transmissão.</p>
+              <AgendaLives />
+              <div className={styles.liveAlert}>
+                <a href="https://twitch.tv/NoHandsNETO" target="_blank" rel="noopener noreferrer" className="btn-secondary">Visitar canal na Twitch</a>
+              </div>
+            </>
+          ) : !liveInfo ? (
+            <div role="status">
+              <span className="sr-only">Verificando o status da transmissão...</span>
+              <LivePlayerSkeleton />
+            </div>
+          ) : liveInfo.isLive ? (
             <div
               style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
             >
+              <span className={styles.liveBadge}>● AO VIVO AGORA</span>
               <div
                 style={{
                   width: "100%",
@@ -63,9 +120,9 @@ export default function Home() {
                   borderRadius: "8px",
                 }}
               >
-                {liveInfo.platform === "Twitch" && (
+                {liveInfo.platform === "Twitch" && embedHost && (
                   <iframe
-                    src={`https://player.twitch.tv/?channel=nohandsneto&parent=localhost&autoplay=true&muted=true`}
+                    src={`https://player.twitch.tv/?channel=nohandsneto&parent=${encodeURIComponent(embedHost)}&autoplay=true&muted=true`}
                     height="100%"
                     width="100%"
                     allowFullScreen
@@ -73,21 +130,21 @@ export default function Home() {
                     style={{ border: "none" }}
                   ></iframe>
                 )}
-                {liveInfo.platform === "YouTube" && liveInfo.liveUrl && (
+                {liveInfo.platform === "YouTube" && videoId && (
                   <iframe
-                    src={`https://www.youtube.com/embed/${new URL(liveInfo.liveUrl).searchParams.get("v")}?autoplay=1&mute=0`}
+                    src={`https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&mute=1`}
                     height="100%"
                     width="100%"
                     allowFullScreen
                     title="YouTube Stream"
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      width: "100%",
-                      height: "100%",
-                    }}
+                    style={{ border: "none" }}
                   ></iframe>
+                )}
+                {liveInfo.platform === "YouTube" && !videoId && (
+                  <p>Não foi possível carregar o player. <a href="https://youtube.com/@NoHandsNETO">Visite o canal no YouTube.</a></p>
+                )}
+                {!liveInfo.platform && (
+                  <p>Não foi possível identificar a plataforma da transmissão.</p>
                 )}
               </div>
 
@@ -136,10 +193,10 @@ export default function Home() {
                 <div
                   style={{ marginTop: "1rem", width: "100%", height: "500px" }}
                 >
-                  {liveInfo.platform === "Twitch" && (
+                  {liveInfo.platform === "Twitch" && embedHost && (
                     <iframe
                       id="twitch-chat-embed"
-                      src="https://www.twitch.tv/embed/nohandsneto/chat?parent=localhost"
+                      src={`https://www.twitch.tv/embed/nohandsneto/chat?parent=${encodeURIComponent(embedHost)}`}
                       height="100%"
                       width="100%"
                       allowFullScreen
@@ -148,11 +205,11 @@ export default function Home() {
                     ></iframe>
                   )}
 
-                  {liveInfo.platform === "YouTube" && liveInfo.liveUrl && (
+                  {liveInfo.platform === "YouTube" && videoId && embedHost && (
                     <iframe
                       width="100%"
                       height="100%"
-                      src={`https://www.youtube.com/live_chat?v=${new URL(liveInfo.liveUrl).searchParams.get("v")}&embed_domain=localhost`}
+                      src={`https://www.youtube.com/live_chat?v=${encodeURIComponent(videoId)}&embed_domain=${encodeURIComponent(embedHost)}`}
                       allowFullScreen
                       title="YouTube Chat"
                       style={{ border: "none" }}
@@ -162,23 +219,48 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <AgendaLives />
+            <>
+              <AgendaLives />
+              <div className={styles.liveAlert}>
+                <p>Não perca a próxima live: siga o canal e ative as notificações na Twitch.</p>
+                <a href="https://twitch.tv/NoHandsNETO" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  Ativar alertas na Twitch
+                </a>
+              </div>
+            </>
           )}
         </div>
       </section>
 
-      {/* Recent content accordion */}
       <section
         className={`${styles.section} ${styles.sectionAlt}`}
-        aria-labelledby="home-content-title"
+        aria-labelledby="home-services-title"
       >
         <div className="container">
-          <h2 id="home-content-title" className={styles.sectionTitle}>
-            Últimos Conteúdos
+          <h2 id="home-services-title" className={styles.sectionTitle}>
+            Serviços
           </h2>
-          <div style={{ maxWidth: "800px", margin: "0 auto" }}>
-            <Accordion />
+          <div className={styles.servicesGrid}>
+            <article className={styles.serviceCard}>
+              <span className={styles.serviceBadge}>A partir de R$ 100</span>
+              <h3>Setups &amp; Streamer.bot</h3>
+              <p>Otimização de OBS, filtros de áudio (Equalizer APO/Reaper) e C# Actions no Streamer.bot. Pacotes a partir de R$ 100.</p>
+              <a href={whatsappLink("Olá! Gostaria de solicitar um setup de stream.")} className="btn-secondary" target="_blank" rel="noopener noreferrer">Solicitar Setup</a>
+            </article>
+            <article className={styles.serviceCard}>
+              <span className={styles.serviceBadge}>Aulas particulares</span>
+              <h3>Aulas Particulares de Inglês</h3>
+              <p>Inglês prático focado em TI, games, filmes e músicas. Sem gramática travada.</p>
+              <a href={whatsappLink("Olá! Gostaria de agendar uma aula experimental de inglês.")} className="btn-secondary" target="_blank" rel="noopener noreferrer">Agendar Aula Experimental</a>
+            </article>
+            <article className={styles.serviceCard}>
+              <span className={styles.serviceBadge}>Sob medida</span>
+              <h3>Dev Full-Stack &amp; Automações</h3>
+              <p>Desenvolvimento de Landing Pages, sites acessíveis e automações em JS/Python sob medida.</p>
+              <a href={whatsappLink("Olá! Gostaria de um orçamento para um projeto de desenvolvimento ou automação.")} className="btn-secondary" target="_blank" rel="noopener noreferrer">Orçamento de Projeto</a>
+            </article>
           </div>
+          <div className={styles.servicesLink}><Link href="/servicos" className="btn-primary">Ver preços e serviços</Link></div>
         </div>
       </section>
 
@@ -188,11 +270,20 @@ export default function Home() {
           <h2 id="home-projects-title" className={styles.sectionTitle}>
             Projetos em Destaque
           </h2>
-          <div className="grid-cols-1-2-3">
-            {featuredProjects.map((project) => (
+          {projectsError ? (
+            <p role="status">Não foi possível carregar os projetos em destaque.</p>
+          ) : !featuredProjects ? (
+            <div role="status" aria-label="Carregando projetos em destaque" className="grid-cols-1-2-3">
+              <span className="sr-only">Carregando projetos em destaque...</span>
+              {[0, 1, 2].map((item) => <ProjectCardSkeleton key={item} />)}
+            </div>
+          ) : (
+            <div className="grid-cols-1-2-3">
+              {featuredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
           <div style={{ textAlign: "center", marginTop: "3rem" }}>
             <Link href="/portfolio" className="btn-secondary">
               Ver Todos os Projetos
@@ -258,6 +349,21 @@ export default function Home() {
                 Conhecer Coletivo
               </Link>
             </div>
+          </div>
+          <div className={styles.apoiaBanner}>
+            <span className={styles.serviceBadge}>Financiamento coletivo</span>
+            <h3>Apoie a Criação de Conteúdo PcD e Acessibilidade</h3>
+            <p>Ajude a manter as transmissões, o desenvolvimento de ferramentas open-source e a causa da inclusão nos games.</p>
+            <a href="https://apoia.se/nohandsneto" target="_blank" rel="noopener noreferrer" className="btn-primary">Apoiar no Apoia.se</a>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="home-content-title">
+        <div className="container">
+          <h2 id="home-content-title" className={styles.sectionTitle}>Últimos Conteúdos</h2>
+          <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+            <Accordion />
           </div>
         </div>
       </section>

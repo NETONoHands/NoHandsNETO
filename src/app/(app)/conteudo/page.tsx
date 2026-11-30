@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { getLiveStatus, getLiveSchedule } from "../../services/api";
+import Image from "next/image";
+import { connection } from "next/server";
+import { articles, getLiveStatus } from "../../services/api";
+import { getYouTubeVideos } from "../../services/youtube";
+import { getInstagramPosts } from "../../services/instagram";
 import AgendaLives from "../../components/ui/AgendaLives";
+import ArticleCard from "../../components/ui/ArticleCard";
 import styles from "./conteudo.module.css";
 
 export const metadata = {
@@ -11,88 +16,14 @@ export const metadata = {
 };
 
 export default async function Conteudo() {
-  const liveStatus = await getLiveStatus();
-
-  const videos = [
-    {
-      id: "v1",
-      title: "Como programar sem usar as mãos? Minha rotina e setup de dev PcD",
-      platform: "YouTube",
-      duration: "15:20",
-      date: "18/06/2026",
-      views: "1.2k views",
-      emoji: "📺",
-    },
-    {
-      id: "v2",
-      title: "Acessibilidade na Web: Introdução prática às diretrizes ARIA",
-      platform: "YouTube",
-      duration: "22:45",
-      date: "14/06/2026",
-      views: "850 views",
-      emoji: "💻",
-    },
-    {
-      id: "v3",
-      title: "Able Gamers Brasil: Como ajudamos pessoas PcD a jogar",
-      platform: "YouTube",
-      duration: "18:10",
-      date: "10/06/2026",
-      views: "2.5k views",
-      emoji: "🎮",
-    },
-    {
-      id: "v4",
-      title: "Entrevista com o time do QuebraDev: Tecnologia das bordas pras bordas",
-      platform: "YouTube",
-      duration: "45:30",
-      date: "05/06/2026",
-      views: "930 views",
-      emoji: "🗣️",
-    },
-    {
-      id: "v5",
-      title: "Configurando o Tobii Eye Tracker 5 para produtividade no VS Code",
-      platform: "YouTube",
-      duration: "12:15",
-      date: "01/06/2026",
-      views: "1.7k views",
-      emoji: "⚙️",
-    },
-    {
-      id: "v6",
-      title: "Gameplay adaptada: Detonando chefões em Elden Ring só com os olhos",
-      platform: "YouTube",
-      duration: "28:40",
-      date: "25/05/2026",
-      views: "5.4k views",
-      emoji: "⚔️",
-    },
-  ];
-
-  const articles = [
-    {
-      title: "Tecnologia Assistiva e Inclusão no Mercado de TI",
-      source: "Época Negócios",
-      date: "Maio, 2026",
-      desc: "Uma entrevista detalhada sobre as barreiras que pessoas com deficiência física enfrentam ao entrar na área de programação e como empresas podem se adaptar.",
-      url: "https://epocanegocios.globo.com/exemplo",
-    },
-    {
-      title: "Jogar videogame sem as mãos é possível? Conheça os embaixadores da acessibilidade",
-      source: "SBT Games",
-      date: "Março, 2026",
-      desc: "Matéria especial apresentando o trabalho de divulgação e reabilitação realizado pela Able Gamers Brasil e os setups adaptados.",
-      url: "https://sbt.com.br/games/exemplo",
-    },
-    {
-      title: "Fronteiras da Acessibilidade Digital nas Periferias",
-      source: "Podcast QuebraDev",
-      date: "Janeiro, 2026",
-      desc: "Episódio focado em debater como as tecnologias assistivas são caras e de difícil acesso, e a importância de iniciativas locais de inclusão.",
-      url: "https://quebradev.com.br/exemplo",
-    },
-  ];
+  await connection();
+  const [liveResult, videosResult, instagramResult] = await Promise.allSettled([getLiveStatus(), getYouTubeVideos(), getInstagramPosts()]);
+  if (liveResult.status === "rejected") console.error("Erro ao consultar live na página de conteúdo:", liveResult.reason);
+  if (videosResult.status === "rejected") console.error("Erro ao carregar vídeos do YouTube:", videosResult.reason);
+  if (instagramResult.status === "rejected") console.error("Erro ao carregar publicações do Instagram:", instagramResult.reason);
+  const liveStatus = liveResult.status === "fulfilled" ? liveResult.value : null;
+  const videos = videosResult.status === "fulfilled" ? videosResult.value : null;
+  const instagramPosts = instagramResult.status === "fulfilled" ? instagramResult.value : null;
 
   const events = [
     {
@@ -129,7 +60,7 @@ export default async function Conteudo() {
       </section>
 
       {/* Live Stream Stream Section */}
-      {liveStatus.isLive && liveStatus.liveUrl && (
+      {liveStatus?.isLive && liveStatus.liveUrl && (
         <section aria-labelledby="live-section-title">
           <div className={styles.liveContainer}>
             {/* Embed layout placeholder */}
@@ -154,7 +85,7 @@ export default async function Conteudo() {
                   Player de Transmissão Integrado
                 </span>
                 <a href={liveStatus.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ marginTop: "1rem" }}>
-                  Assistir Diretamente na Twitch
+                  Assistir Diretamente na {liveStatus.platform ?? "plataforma"}
                 </a>
               </div>
             </div>
@@ -181,6 +112,7 @@ export default async function Conteudo() {
         <h2 id="lives-schedule-title" className="sr-only">
           Agenda de Lives
         </h2>
+        {!liveStatus && <p role="status">Não foi possível verificar o status das transmissões. Confira a agenda abaixo.</p>}
         <AgendaLives />
       </section>
 
@@ -189,25 +121,56 @@ export default async function Conteudo() {
         <h2 id="videos-gallery-title" className="title" style={{ fontSize: "2rem", marginBottom: "2rem" }}>
           Vídeos e Tutoriais em Destaque
         </h2>
-        <div className={styles.videoGrid}>
+        {!videos ? (
+          <p role="status">Não foi possível carregar os vídeos do YouTube agora. <a href="https://youtube.com/@NoHandsNETO" target="_blank" rel="noopener noreferrer">Visitar o canal</a>.</p>
+        ) : videos.length === 0 ? (
+          <p>Nenhum vídeo encontrado no canal.</p>
+        ) : <div className={styles.videoGrid}>
           {videos.map((vid) => (
             <article key={vid.id} className={styles.videoCard}>
               <div className={styles.thumbnailPlaceholder} aria-hidden="true">
-                <span>{vid.emoji}</span>
-                <button type="button" className={styles.playButton} tabIndex={-1}>
-                  ▶
-                </button>
+                <span>▶</span>
               </div>
               <div className={styles.videoContent}>
-                <h3 className={styles.videoTitle}>{vid.title}</h3>
+                <h3 className={styles.videoTitle}><a href={vid.url} target="_blank" rel="noopener noreferrer">{vid.title}<span className="sr-only"> (abre em nova aba)</span></a></h3>
                 <div className={styles.videoMeta}>
-                  <span>{vid.views}</span>
-                  <span>{vid.duration}</span>
+                  <span>YouTube</span>
+                  <span>{vid.date}</span>
                 </div>
               </div>
             </article>
           ))}
-        </div>
+        </div>}
+      </section>
+
+      <section aria-labelledby="instagram-title" style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "4rem" }}>
+        <h2 id="instagram-title" className="title" style={{ fontSize: "2rem", marginBottom: "2rem" }}>
+          Publicações e Reels no Instagram
+        </h2>
+        {!instagramPosts ? (
+          <p role="status">Não foi possível carregar as publicações do Instagram agora. <a href="https://instagram.com/nohandsneto" target="_blank" rel="noopener noreferrer">Visitar o perfil<span className="sr-only"> (abre em nova aba)</span></a>.</p>
+        ) : instagramPosts.length === 0 ? (
+          <p>Nenhuma publicação encontrada no Instagram.</p>
+        ) : (
+          <div className={styles.videoGrid}>
+            {instagramPosts.map((post) => (
+              <article key={post.id} className={styles.videoCard}>
+                <div className={styles.thumbnailPlaceholder} aria-hidden="true">
+                  {post.imageUrl ? (
+                    <Image src={post.imageUrl} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" style={{ objectFit: "cover" }} />
+                  ) : <span>📸</span>}
+                </div>
+                <div className={styles.videoContent}>
+                  <h3 className={styles.videoTitle}>
+                    <a href={post.url} target="_blank" rel="noopener noreferrer">
+                      {post.type} no Instagram de {post.date}<span className="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  </h3>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Speaking Events */}
@@ -242,27 +205,7 @@ export default async function Conteudo() {
         </h2>
         <div className="grid-cols-1-2-3">
           {articles.map((art) => (
-            <article
-              key={art.title}
-              className="glow-card"
-              style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8rem", color: "var(--accent-secondary)" }}>
-                <strong>📻 {art.source}</strong>
-                <span>{art.date}</span>
-              </div>
-              <h3 style={{ fontSize: "1.25rem", margin: 0 }}>{art.title}</h3>
-              <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", margin: 0 }}>{art.desc}</p>
-              <a
-                href={art.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-                style={{ marginTop: "auto", alignSelf: "flex-start", fontSize: "0.85rem", padding: "0.4rem 0.8rem" }}
-              >
-                Ler Matéria
-              </a>
-            </article>
+            <ArticleCard key={art.id} article={art} />
           ))}
         </div>
       </section>

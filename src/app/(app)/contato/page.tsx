@@ -1,60 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
+import { validateContact, whatsappLink, type ContactFormData, type ContactFormErrors } from "../../services/contact";
 import styles from "./contato.module.css";
 
-interface FormData {
-  nome: string;
-  email: string;
-  assunto: string;
-  mensagem: string;
-}
-
-interface FormErrors {
-  nome?: string;
-  email?: string;
-  assunto?: string;
-  mensagem?: string;
-}
-
 export default function Contato() {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<ContactFormData>({
     nome: "",
     email: "",
     assunto: "",
     mensagem: "",
   });
 
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<ContactFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.nome.trim()) {
-      newErrors.nome = "O nome é obrigatório.";
-    } else if (formData.nome.trim().length < 3) {
-      newErrors.nome = "O nome deve ter pelo menos 3 caracteres.";
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim()) {
-      newErrors.email = "O e-mail é obrigatório.";
-    } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = "Insira um endereço de e-mail válido.";
-    }
-
-    if (!formData.assunto.trim()) {
-      newErrors.assunto = "O assunto é obrigatório.";
-    }
-
-    if (!formData.mensagem.trim()) {
-      newErrors.mensagem = "A mensagem é obrigatória.";
-    } else if (formData.mensagem.trim().length < 10) {
-      newErrors.mensagem = "A mensagem deve conter pelo menos 10 caracteres.";
-    }
-
+    const newErrors = validateContact(formData);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -67,7 +31,7 @@ export default function Contato() {
     }));
     
     // Live validation clean-up once user starts correcting
-    if (errors[name as keyof FormErrors]) {
+    if (errors[name as keyof ContactFormErrors]) {
       setErrors((prev) => ({
         ...prev,
         [name]: undefined,
@@ -83,19 +47,36 @@ export default function Contato() {
     }
 
     setIsSubmitting(true);
-
-    // Simulate Strapi API POST /api/lead
+    setSubmitError("");
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const response = await fetch("/api/contato", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!response.ok) {
+        setSubmitError("Não foi possível confirmar o envio por e-mail. Tente novamente ou use o WhatsApp.");
+        return;
+      }
+      const result: unknown = await response.json();
+      if (!result || typeof result !== "object" || !("success" in result) || result.success !== true) {
+        setSubmitError("Não foi possível confirmar o envio por e-mail. Tente novamente ou use o WhatsApp.");
+        return;
+      }
       setSubmitted(true);
       setFormData({ nome: "", email: "", assunto: "", mensagem: "" });
       setErrors({});
     } catch (err) {
       console.error("Erro ao enviar mensagem", err);
+      setSubmitError("Não foi possível confirmar o envio por e-mail. Tente novamente ou use o WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const whatsappUrl = whatsappLink(
+    `Nome: ${formData.nome.trim()}\nE-mail: ${formData.email.trim()}\nAssunto: ${formData.assunto.trim()}\n\n${formData.mensagem.trim()}`,
+  );
 
   const socialContacts = [
     { name: "Twitch", url: "https://twitch.tv/NoHandsNETO", label: "Twitch: NoHandsNETO", icon: "🎮" },
@@ -118,9 +99,9 @@ export default function Contato() {
           <span className={styles.successIcon} aria-hidden="true">
             ✅
           </span>
-          <h2 className={styles.successTitle}>Mensagem Enviada com Sucesso!</h2>
+          <h2 className={styles.successTitle}>Mensagem recebida para envio!</h2>
           <p className={styles.successText}>
-            Muito obrigado pelo seu contato. Responderei sua mensagem no e-mail informado o mais rápido possível!
+            O serviço de e-mail aceitou sua mensagem para envio. Obrigado pelo contato!
           </p>
           <button onClick={() => setSubmitted(false)} className="btn-primary" style={{ marginTop: "1rem" }}>
             Enviar outra mensagem
@@ -134,10 +115,10 @@ export default function Contato() {
               Canais de Contato
             </h2>
             <p className={styles.infoText}>
-              Se preferir, você pode me contatar diretamente por meio das minhas redes sociais ou através do e-mail comercial:
+              Se preferir, você pode me contatar diretamente por meio das minhas redes sociais ou através do e-mail de contato:
             </p>
             <p className={styles.infoText} style={{ fontWeight: "700" }}>
-              📧 comercial@nohandsneto.com.br
+              📧 navemae@nohandsneto.tv
             </p>
 
             <ul className={styles.socialList} aria-label="Links diretos para redes sociais">
@@ -162,7 +143,7 @@ export default function Contato() {
           {/* Form column */}
           <section aria-labelledby="contact-form-heading">
             <h2 id="contact-form-heading" className="sr-only">
-              Formulário de Contato por E-mail
+              Formulário de Contato
             </h2>
             
             {Object.keys(errors).length > 0 && (
@@ -183,6 +164,8 @@ export default function Contato() {
               </div>
             )}
 
+            {submitError && <p role="alert" className={styles.submitError}>{submitError}</p>}
+
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               {/* Nome */}
               <div className={styles.formGroup}>
@@ -200,6 +183,7 @@ export default function Contato() {
                   onChange={handleChange}
                   className={`${styles.input} ${errors.nome ? styles.inputInvalid : ""}`}
                   required
+                  maxLength={100}
                   aria-required="true"
                   aria-invalid={!!errors.nome}
                   aria-describedby={errors.nome ? "error-nome" : undefined}
@@ -227,6 +211,7 @@ export default function Contato() {
                   onChange={handleChange}
                   className={`${styles.input} ${errors.email ? styles.inputInvalid : ""}`}
                   required
+                  maxLength={254}
                   aria-required="true"
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "error-email" : undefined}
@@ -254,6 +239,7 @@ export default function Contato() {
                   onChange={handleChange}
                   className={`${styles.input} ${errors.assunto ? styles.inputInvalid : ""}`}
                   required
+                  maxLength={200}
                   aria-required="true"
                   aria-invalid={!!errors.assunto}
                   aria-describedby={errors.assunto ? "error-assunto" : undefined}
@@ -280,6 +266,7 @@ export default function Contato() {
                   onChange={handleChange}
                   className={`${styles.textarea} ${errors.mensagem ? styles.inputInvalid : ""}`}
                   required
+                  maxLength={2000}
                   aria-required="true"
                   aria-invalid={!!errors.mensagem}
                   aria-describedby={errors.mensagem ? "error-mensagem" : undefined}
@@ -291,15 +278,23 @@ export default function Contato() {
                 )}
               </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={isSubmitting}
-                style={{ alignSelf: "flex-start", marginTop: "1rem" }}
-              >
-                {isSubmitting ? "Enviando..." : "Enviar Mensagem"}
-              </button>
+              <p className={styles.infoText}>Escolha como enviar. Os dados serão processados pelo Resend ou pelo WhatsApp, conforme sua escolha. No WhatsApp, confirme o envio da mensagem no aplicativo.</p>
+              <div className={styles.actions}>
+                <button type="submit" className="btn-primary" disabled={isSubmitting}>
+                  {isSubmitting ? "Enviando..." : "Enviar por E-mail"}
+                </button>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                  onClick={(event) => {
+                    if (!validate()) event.preventDefault();
+                  }}
+                >
+                  Enviar pelo WhatsApp <span className="sr-only">(abre em nova aba)</span>
+                </a>
+              </div>
             </form>
           </section>
         </div>

@@ -1,0 +1,58 @@
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.shimmer {
+  background: var(--bg-tertiary);
+  animation: pulse 1.5s ease-in-out infinite alternate;
+  border-radius: var(--radius-sm);
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.projectImage {
+  height: 180px;
+}
+
+.title {
+  width: 70%;
+  height: 1.5rem;
+}
+
+.line, .shortLine {
+  height: 1rem;
+}
+
+.line {
+  width: 100%;
+}
+
+.shortLine {
+  width: 45%;
+}
+
+@keyframes pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}
+
+:global(html.reduced-motion) .shimmer {
+  animation: none;
+}

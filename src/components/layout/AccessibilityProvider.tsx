@@ -27,6 +27,8 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
     const savedScale = parseFloat(localStorage.getItem("accessibility-text-scale") || "1.0");
     const savedMotion = localStorage.getItem("accessibility-reduced-motion") === "true";
 
+    // Load browser-only preferences after hydration without changing server-rendered markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHighContrast(savedContrast);
     setTextScale(savedScale);
     setReducedMotion(savedMotion);

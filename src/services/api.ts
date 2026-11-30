@@ -29,6 +29,17 @@ export interface MediaContentItem {
   durationOrDetail?: string;
 }
 
+export interface Article {
+  id: string;
+  title: string;
+  source: string;
+  date: string;
+  summary: string;
+  externalUrl: string;
+  internalSlug?: string;
+  hasInternalDetail: boolean;
+}
+
 export interface PlatformContent {
   platform: string;
   icon: string;
@@ -42,6 +53,36 @@ export interface LiveStatus {
   game?: string;
   platform?: "Twitch" | "YouTube";
 }
+
+export const articles: Article[] = [
+  {
+    id: "ge-streamers-pcd",
+    title: "Conheça 10 jogadores e streamers PCDs",
+    source: "ge",
+    date: "29/08/2021",
+    summary: "Reportagem sobre jogadores e criadores PcD, incluindo Neto e sua atuação pela acessibilidade nos games.",
+    externalUrl: "https://ge.globo.com/esports/noticia/conheca-10-jogadores-e-streamers-pcds.ghtml",
+    hasInternalDetail: false,
+  },
+  {
+    id: "mgg-nohands",
+    title: "NoHands e a acessibilidade nos games",
+    source: "Millenium / MGG Brasil",
+    date: "23/09/2021",
+    summary: "Entrevista sobre a trajetória de Neto como streamer e a importância de compartilhar informações sobre acessibilidade.",
+    externalUrl: "https://br.millenium.gg/noticias/7715.html",
+    hasInternalDetail: false,
+  },
+  {
+    id: "terra-gamers-pcd",
+    title: "Gamers PCD ganham protagonismo com lives",
+    source: "Terra / Game On",
+    date: "25/05/2021",
+    summary: "Vídeo sobre as experiências de Neto e Nerd Surdo com transmissões e acessibilidade nos jogos.",
+    externalUrl: "https://www.terra.com.br/gameon/videos/gamers-pcd-ganham-protagonismo-com-lives,9154581.html",
+    hasInternalDetail: false,
+  },
+];
 
 // Mock Database
 const projects: Project[] = [
@@ -120,23 +161,13 @@ const accordionContent: PlatformContent[] = [
     platform: "YouTube (Vídeos e Tutoriais)",
     icon: "youtube",
     items: [
-      { id: "y1", title: "Como programar sem usar as mãos? Minha rotina e setup de dev PcD", date: "18/06/2026", url: "https://youtube.com/watch?v=mock1", durationOrDetail: "15:20" },
-      { id: "y2", title: "Acessibilidade na Web: Introdução prática às diretrizes ARIA", date: "14/06/2026", url: "https://youtube.com/watch?v=mock2", durationOrDetail: "22:45" },
-      { id: "y3", title: "Able Gamers Brasil: Como ajudamos pessoas PcD a jogar", date: "10/06/2026", url: "https://youtube.com/watch?v=mock3", durationOrDetail: "18:10" },
-      { id: "y4", title: "Entrevista com o time do QuebraDev: Tecnologia das bordas pras bordas", date: "05/06/2026", url: "https://youtube.com/watch?v=mock4", durationOrDetail: "45:30" },
-      { id: "y5", title: "Configurando o Tobii Eye Tracker 5 para produtividade no VS Code", date: "01/06/2026", url: "https://youtube.com/watch?v=mock5", durationOrDetail: "12:15" }
+      { id: "youtube-channel", title: "Visitar o canal do YouTube", date: "", url: "https://youtube.com/@NoHandsNETO" }
     ]
   },
   {
     platform: "Artigos e Matérias",
     icon: "article",
-    items: [
-      { id: "a1", title: "Guia de Acessibilidade: Construindo formulários Next.js que todos usam", date: "21/06/2026", url: "/conteudo/artigos/formularios-acessiveis" },
-      { id: "a2", title: "O que a indústria de jogos pode aprender com a Web sobre acessibilidade", date: "15/06/2026", url: "/conteudo/artigos/jogos-e-web" },
-      { id: "a3", title: "Minha jornada de superação e reabilitação através dos códigos", date: "08/06/2026", url: "/conteudo/artigos/jornada-superacao" },
-      { id: "a4", title: "Entrevista para a Época Negócios: Tecnologia Assistiva no mercado de TI", date: "28/05/2026", url: "https://epocanegocios.globo.com/exemplo" },
-      { id: "a5", title: "QuebraDev: Por que falar de acessibilidade na quebrada é revolucionário", date: "20/05/2026", url: "/conteudo/artigos/acessibilidade-quebrada" }
-    ]
+    items: articles.map(({ id, title, date, externalUrl }) => ({ id, title, date, url: externalUrl }))
   }
 ];
 
@@ -161,27 +192,43 @@ export async function getAccordionContent(): Promise<PlatformContent[]> {
   return accordionContent;
 }
 
-export async function getLiveStatus(): Promise<LiveStatus> {
-  try {
-    const twitchResponse = await fetch("http://localhost:3001/api/live-status/twitch");
-    const twitchData: LiveStatus = await twitchResponse.json();
+let pendingLiveStatus: Promise<LiveStatus> | undefined;
 
-    if (twitchData.isLive) {
-      return twitchData; 
-    }
-
-    const youtubeResponse = await fetch("http://localhost:3001/api/live-status/youtube");
-    const youtubeData: LiveStatus = await youtubeResponse.json();
-
-    if (youtubeData.isLive) {
-      return youtubeData; 
-    }
-
-    return { isLive: false };
-
-  } catch (error) {
-    console.error("Erro ao buscar status da live:", error);
-    return { isLive: false };
+export function getLiveStatus(): Promise<LiveStatus> {
+  if (!pendingLiveStatus) {
+    pendingLiveStatus = fetchLiveStatus().finally(() => {
+      pendingLiveStatus = undefined;
+    });
   }
+  return pendingLiveStatus;
+}
+
+async function fetchLiveStatus(): Promise<LiveStatus> {
+  const apiUrl = process.env.NEXT_PUBLIC_LIVE_API_URL || "http://localhost:3001";
+  const errors: unknown[] = [];
+
+  for (const platform of ["twitch", "youtube"]) {
+    try {
+      const response = await fetch(`${apiUrl}/api/live-status/${platform}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) {
+        throw new Error(`Consulta ${platform} falhou: HTTP ${response.status}`);
+      }
+      const data: LiveStatus = await response.json();
+      if (typeof data.isLive !== "boolean") {
+        throw new Error(`Resposta inválida da consulta ${platform}`);
+      }
+      if (data.isLive) return data;
+    } catch (error) {
+      console.error(`Erro ao consultar status ${platform}:`, error);
+      errors.push(error);
+    }
+  }
+  if (errors.length > 0) {
+    throw new AggregateError(errors, "Não foi possível verificar todas as plataformas.");
+  }
+  return { isLive: false };
 }
 

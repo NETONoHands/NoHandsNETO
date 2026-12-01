@@ -1,4 +1,4 @@
-import { validateContact, type ContactFormData } from "../../../services/contact";
+import { validateContact, type ContactFormData } from "@/services/contact";
 
 function isContactFormData(value: unknown): value is ContactFormData {
   if (!value || typeof value !== "object") return false;

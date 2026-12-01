@@ -1,13 +1,21 @@
-import { whatsappLink } from "../../services/contact";
+import { whatsappLink } from "@/services/contact";
+import { getServices } from "@/services/cms";
 import styles from "./servicos.module.css";
 
-const packages = [
-  { name: "Básico", price: "R$ 100" },
-  { name: "Intermediário", price: "R$ 220" },
-  { name: "Avançado", price: "R$ 450" },
-];
+const priceFormat = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
 
-export default function Servicos() {
+export const revalidate = 60;
+
+export default async function Servicos() {
+  const services = await getServices();
+  const packages = services
+    .filter((service) => service.type === "setup")
+    .map((service) => ({
+      name: service.name,
+      price: service.price === undefined ? "Sob consulta" : priceFormat.format(service.price).replace(/\s/g, " "),
+      description: service.description,
+    }));
+
   return (
     <div className={`container ${styles.page}`}>
       <h1>Preços e Serviços</h1>
@@ -35,7 +43,7 @@ export default function Servicos() {
                 <tr key={item.name}>
                   <th scope="row">{item.name}</th>
                   <td>{item.price}</td>
-                  <td><ul><li>Escopo e entregáveis a combinar</li></ul></td>
+                  <td><ul><li>{item.description || "Escopo e entregáveis a combinar"}</li></ul></td>
                   <td>
                     <a
                       className="btn-secondary"

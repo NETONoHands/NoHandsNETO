@@ -1,4 +1,4 @@
-import { ArticleCardSkeleton, LivePlayerSkeleton, ProjectCardSkeleton } from "../components/ui/Skeletons";
+import { ArticleCardSkeleton, LivePlayerSkeleton, ProjectCardSkeleton } from "@/components/ui/Skeletons";
 
 export default function Loading() {
   return (

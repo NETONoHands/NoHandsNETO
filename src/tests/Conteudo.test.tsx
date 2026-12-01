@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import Conteudo from "../app/conteudo/page";
+import Conteudo from "../app/(app)/conteudo/page";
 import { getLiveStatus } from "../services/api";
 import { getYouTubeVideos } from "../services/youtube";
 import { getInstagramPosts } from "../services/instagram";
@@ -10,6 +10,7 @@ jest.mock("../services/api", () => ({
   getLiveStatus: jest.fn(),
 }));
 jest.mock("../services/youtube", () => ({ getYouTubeVideos: jest.fn() }));
+jest.mock("../services/cms", () => ({ getArticles: jest.fn().mockResolvedValue(jest.requireActual("../services/api").articles) }));
 jest.mock("../services/instagram", () => ({ getInstagramPosts: jest.fn() }));
 jest.mock("../components/ui/AgendaLives", () => function AgendaLives() { return <div>Agenda de lives</div>; });
 

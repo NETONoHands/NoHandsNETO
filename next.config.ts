@@ -1,6 +1,4 @@
 import { withPayload } from "@payloadcms/next/withPayload";
-import { withPayload } from "@payloadcms/next/withPayload";
-import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
@@ -45,4 +43,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(withPayload(withPayload(nextConfig)));
+export default withPayload(nextConfig);

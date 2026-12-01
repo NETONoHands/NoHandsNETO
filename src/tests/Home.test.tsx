@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import Home from "../app/page";
+import Home from "../app/(app)/page";
 import { getLiveStatus, getProjects } from "../services/api";
 
 jest.mock("../services/api", () => ({

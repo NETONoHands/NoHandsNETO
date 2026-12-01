@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LiveStatus, Project, getLiveStatus, getProjects } from "../services/api";
-import { whatsappLink } from "../services/contact";
-import Slider from "../components/ui/Slider";
-import AgendaLives from "../components/ui/AgendaLives";
-import Accordion from "../components/ui/Accordion";
-import ProjectCard from "../components/ui/ProjectCard";
-import { LivePlayerSkeleton, ProjectCardSkeleton } from "../components/ui/Skeletons";
+import { LiveStatus, Project, getLiveStatus, getProjects } from "@/services/api";
+import { whatsappLink } from "@/services/contact";
+import Slider from "@/components/ui/Slider";
+import AgendaLives from "@/components/ui/AgendaLives";
+import Accordion from "@/components/ui/Accordion";
+import ProjectCard from "@/components/ui/ProjectCard";
+import { LivePlayerSkeleton, ProjectCardSkeleton } from "@/components/ui/Skeletons";
 import styles from "./page.module.css";
 
 function youtubeVideoId(liveUrl?: string): string | null {

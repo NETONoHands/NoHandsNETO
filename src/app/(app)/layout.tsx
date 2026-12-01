@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "../styles/globals.css";
-import { AccessibilityProvider } from "../components/layout/AccessibilityProvider";
-import AccessibilityToolbar from "../components/layout/AccessibilityToolbar";
-import Header from "../components/layout/Header";
-import Footer from "../components/layout/Footer";
+import "@/styles/globals.css";
+import { AccessibilityProvider } from "@/components/layout/AccessibilityProvider";
+import AccessibilityToolbar from "@/components/layout/AccessibilityToolbar";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

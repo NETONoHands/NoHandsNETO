@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import ErrorPage from "../app/error";
-import NotFound from "../app/not-found";
-import Loading from "../app/loading";
+import ErrorPage from "../app/(app)/error";
+import NotFound from "../app/(app)/not-found";
+import Loading from "../app/(app)/loading";
 import ArticleCard from "../components/ui/ArticleCard";
 
 it("oferece navegação acessível na página 404", () => {

@@ -1,12 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getProjects } from "../../../services/api";
+import { getProjectBySlug, getProjects } from "@/services/cms";
 import styles from "./detail.module.css";
 
 interface ProjectDetailProps {
   params: Promise<{ slug: string }>;
 }
+
+export const revalidate = 60;
 
 // Generate dynamic SEO metadata
 export async function generateMetadata({ params }: ProjectDetailProps) {

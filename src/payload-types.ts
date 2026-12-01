@@ -69,6 +69,9 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    projects: Project;
+    articles: Article;
+    services: Service;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,13 +81,16 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
   globals: {};
@@ -335,6 +341,74 @@ export interface Auth {
   [k: string]: unknown;
 }
 
+
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  summary: string;
+  description: string;
+  category: 'Acessibilidade' | 'Games' | 'Web' | 'Outros';
+  techStack?: { name: string; id?: string | null }[] | null;
+  accessibilityFeatures?: { text: string; id?: string | null }[] | null;
+  githubUrl?: string | null;
+  liveUrl?: string | null;
+  image?: (string | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface Article {
+  id: number;
+  title: string;
+  source: string;
+  date: string;
+  summary: string;
+  externalUrl: string;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface Service {
+  id: number;
+  name: string;
+  type: 'setup' | 'aula';
+  price?: number | null;
+  description?: string | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  description?: T;
+  category?: T;
+  techStack?: T | { name?: T; id?: T };
+  accessibilityFeatures?: T | { text?: T; id?: T };
+  githubUrl?: T;
+  liveUrl?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface ArticlesSelect<T extends boolean = true> {
+  title?: T;
+  source?: T;
+  date?: T;
+  summary?: T;
+  externalUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface ServicesSelect<T extends boolean = true> {
+  name?: T;
+  type?: T;
+  price?: T;
+  description?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}

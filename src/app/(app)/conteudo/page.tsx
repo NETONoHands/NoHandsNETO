@@ -2,11 +2,12 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { connection } from "next/server";
-import { articles, getLiveStatus } from "../../services/api";
-import { getYouTubeVideos } from "../../services/youtube";
-import { getInstagramPosts } from "../../services/instagram";
-import AgendaLives from "../../components/ui/AgendaLives";
-import ArticleCard from "../../components/ui/ArticleCard";
+import { getLiveStatus } from "@/services/api";
+import { getArticles } from "@/services/cms";
+import { getYouTubeVideos } from "@/services/youtube";
+import { getInstagramPosts } from "@/services/instagram";
+import AgendaLives from "@/components/ui/AgendaLives";
+import ArticleCard from "@/components/ui/ArticleCard";
 import styles from "./conteudo.module.css";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export const metadata = {
 
 export default async function Conteudo() {
   await connection();
+  const articles = await getArticles();
   const [liveResult, videosResult, instagramResult] = await Promise.allSettled([getLiveStatus(), getYouTubeVideos(), getInstagramPosts()]);
   if (liveResult.status === "rejected") console.error("Erro ao consultar live na página de conteúdo:", liveResult.reason);
   if (videosResult.status === "rejected") console.error("Erro ao carregar vídeos do YouTube:", videosResult.reason);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { validateContact, whatsappLink, type ContactFormData, type ContactFormErrors } from "../../services/contact";
+import { validateContact, whatsappLink, type ContactFormData, type ContactFormErrors } from "@/services/contact";
 import styles from "./contato.module.css";
 
 export default function Contato() {

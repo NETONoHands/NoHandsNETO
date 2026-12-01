@@ -84,8 +84,7 @@ export const articles: Article[] = [
   },
 ];
 
-// Mock Database
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     id: "1",
     title: "NoHands Input Library",
@@ -171,15 +170,17 @@ const accordionContent: PlatformContent[] = [
   }
 ];
 
-// API Functions with artificial delay to simulate Strapi requests
+// Seguro para componentes de cliente: busca os projetos na rota que consulta o CMS.
+// Código de servidor deve usar "@/services/cms" diretamente.
 export async function getProjects(): Promise<Project[]> {
-  await new Promise(resolve => setTimeout(resolve, 200));
-  return projects;
-}
-
-export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
-  await new Promise(resolve => setTimeout(resolve, 100));
-  return projects.find(p => p.slug === slug);
+  try {
+    const response = await fetch("/api/projetos");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error("Erro ao carregar projetos, usando dados estáticos:", error);
+    return projects;
+  }
 }
 
 export async function getLiveSchedule(): Promise<LiveScheduleItem[]> {

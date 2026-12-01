@@ -1,6 +1,6 @@
 import React from "react";
-import { getProjects } from "../../services/api";
-import PortfolioGrid from "../../components/ui/PortfolioGrid";
+import { getProjects } from "@/services/cms";
+import PortfolioGrid from "@/components/ui/PortfolioGrid";
 
 export const metadata = {
   title: "Portfólio de Projetos | NoHandsNETO",

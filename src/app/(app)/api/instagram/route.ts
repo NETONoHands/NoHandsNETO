@@ -1,4 +1,4 @@
-import { getInstagramPosts } from "../../../services/instagram";
+import { getInstagramPosts } from "@/services/instagram";
 
 export async function GET() {
   try {

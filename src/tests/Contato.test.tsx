@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import Contato from "../app/contato/page";
+import Contato from "../app/(app)/contato/page";
 
 const originalFetch = global.fetch;
 

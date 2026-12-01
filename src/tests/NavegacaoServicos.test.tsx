@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
-import Quem from "../app/quem/page";
+import Quem from "../app/(app)/quem/page";
 import { getLiveStatus } from "../services/api";
 
 jest.mock("next/navigation", () => ({ usePathname: () => "/servicos" }));

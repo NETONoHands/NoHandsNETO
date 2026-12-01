@@ -1,5 +1,5 @@
 /** @jest-environment node */
-import { POST } from "../app/api/contato/route";
+import { POST } from "../app/(app)/api/contato/route";
 
 const originalFetch = global.fetch;
 const originalEnv = { ...process.env };

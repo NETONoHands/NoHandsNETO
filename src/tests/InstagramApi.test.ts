@@ -1,5 +1,5 @@
 /** @jest-environment node */
-import { GET } from "../app/api/instagram/route";
+import { GET } from "../app/(app)/api/instagram/route";
 import { getInstagramPosts } from "../services/instagram";
 
 jest.mock("../services/instagram", () => ({ getInstagramPosts: jest.fn() }));

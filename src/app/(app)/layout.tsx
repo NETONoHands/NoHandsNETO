@@ -24,16 +24,15 @@ export const viewport = {
 export const metadata: Metadata = {
   title: "NoHandsNETO | Dev, Streamer & Acessibilidade nos Games",
   description:
-    "Portfólio de Neto (NoHandsNETO). Desenvolvimento de software acessível, lives jogando com controle ocular/sopro e advocacy pela inclusão de pessoas com deficiência na tecnologia e jogos.",
+    "Portfólio de Neto (NoHandsNETO): desenvolvimento acessível, lives jogando com a boca via QuadStick e advocacy pela inclusão de pessoas com deficiência na tecnologia e nos games.",
   keywords: [
     "NoHandsNETO",
     "Neto PcD",
     "Acessibilidade Web",
     "Acessibilidade Games",
     "Able Gamers Brasil",
-    "QuebraDev",
-    "Controle Ocular",
-    "Sip-and-puff",
+    "#QuebraDev",
+    "QuadStick",
     "Next.js",
     "TypeScript",
     "Desenvolvedor PcD",

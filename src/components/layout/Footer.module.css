@@ -98,6 +98,12 @@
   transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
+.socialIconLink svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
 .socialIconLink:hover, .socialIconLink:focus {
   transform: translateY(-3px);
   background-color: rgba(6, 182, 212, 0.15);

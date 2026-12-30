@@ -8,12 +8,38 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { name: "Twitch", url: "https://twitch.tv/NoHandsNETO", label: "Acompanhe minhas lives na Twitch", icon: "🎮" },
-    { name: "YouTube", url: "https://youtube.com/@NoHandsNETO", label: "Inscreva-se no meu canal do YouTube", icon: "📺" },
-    { name: "GitHub", url: "https://github.com/nohandsneto", label: "Acesse meus repositórios no GitHub", icon: "💻" },
-    { name: "Twitter/X", url: "https://twitter.com/nohandsneto", label: "Siga-me no Twitter/X", icon: "🐦" },
-    { name: "Instagram", url: "https://instagram.com/nohandsneto", label: "Siga-me no Instagram", icon: "📸" },
-    { name: "LinkedIn", url: "https://linkedin.com/in/nohandsneto", label: "Conecte-se comigo no LinkedIn", icon: "👔" },
+    {
+      name: "YouTube",
+      url: "https://www.youtube.com/@NoHandsNETO",
+      label: "Acessar o canal do YouTube",
+      icon: (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>
+      ),
+    },
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/nohandsneto/",
+      label: "Acessar o Instagram",
+      icon: (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 12 14.5 2.5 2.5 0 0 0 12 9.5ZM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" /></svg>
+      ),
+    },
+    {
+      name: "TikTok",
+      url: "https://www.tiktok.com/@onohandsneto",
+      label: "Acessar o TikTok",
+      icon: (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 2c.3 2.5 1.7 4.2 4.3 4.5v3.2a8.5 8.5 0 0 1-4.3-1.2v7.1a6.4 6.4 0 1 1-5.5-6.3v3.3a3.2 3.2 0 1 0 2.3 3V2h3.2Z" /></svg>
+      ),
+    },
+    {
+      name: "Twitch",
+      url: "https://www.twitch.tv/nohandsneto",
+      label: "Acompanhar as lives na Twitch",
+      icon: (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 1 7v13h5v2h3l2-2h4l6-6V2H4Zm15 12-3 3h-5l-2 2v-2H6V4h13v10ZM12 7h2v5h-2V7Zm5 0h2v5h-2V7Z" /></svg>
+      ),
+    },
   ];
 
   return (
@@ -26,8 +52,7 @@ export default function Footer() {
             <span className={styles.logoGlow}>NETO</span>
           </div>
           <p className={styles.tagline}>
-            Desenvolvedor de software, criador de conteúdo e embaixador da acessibilidade nos jogos.
-            Programando e jogando sem usar as mãos através de tecnologia assistiva.
+            Desenvolvedor, criador de conteúdo e streamer. Jogo com a boca, crio com a cabeça.
           </p>
           <ul className={styles.socialList} aria-label="Links para redes sociais">
             {socialLinks.map((social) => (
@@ -52,19 +77,19 @@ export default function Footer() {
           <h2 className={styles.title}>Navegação</h2>
           <ul className={styles.linkList}>
             <li className={styles.linkItem}>
-              <Link href="/">Home</Link>
-            </li>
-            <li className={styles.linkItem}>
-              <Link href="/servicos">Serviços &amp; Consultoria</Link>
+              <Link href="/">Início</Link>
             </li>
             <li className={styles.linkItem}>
               <Link href="/quem">Quem?</Link>
             </li>
             <li className={styles.linkItem}>
-              <Link href="/conteudo">Conteúdo</Link>
+              <Link href="/servicos">O que faço</Link>
             </li>
             <li className={styles.linkItem}>
               <Link href="/portfolio">Portfólio</Link>
+            </li>
+            <li className={styles.linkItem}>
+              <Link href="/conteudo">Conteúdo</Link>
             </li>
             <li className={styles.linkItem}>
               <Link href="/contato">Contato</Link>
@@ -82,9 +107,7 @@ export default function Footer() {
               </a>
             </li>
             <li className={styles.linkItem}>
-              <a href="https://quebradev.com.br" target="_blank" rel="noopener noreferrer">
-                Coletivo QuebraDev
-              </a>
+              <span>#QuebraDev</span>
             </li>
             <li className={styles.linkItem}>
               <a href="https://gameaccessibilityguidelines.com" target="_blank" rel="noopener noreferrer">

@@ -2,9 +2,7 @@
   position: sticky;
   top: 0;
   height: var(--header-height);
-  background-color: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--glass-border);
   z-index: 1000;
   display: flex;

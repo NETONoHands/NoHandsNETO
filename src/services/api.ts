@@ -27,6 +27,7 @@ export interface MediaContentItem {
   date: string;
   url: string;
   durationOrDetail?: string;
+  isConstruction?: boolean;
 }
 
 export interface Article {
@@ -56,30 +57,99 @@ export interface LiveStatus {
 
 export const articles: Article[] = [
   {
-    id: "ge-streamers-pcd",
-    title: "Conheça 10 jogadores e streamers PCDs",
-    source: "ge",
-    date: "29/08/2021",
-    summary: "Reportagem sobre jogadores e criadores PcD, incluindo Neto e sua atuação pela acessibilidade nos games.",
-    externalUrl: "https://ge.globo.com/esports/noticia/conheca-10-jogadores-e-streamers-pcds.ghtml",
+    id: "guiaderodas",
+    title: "Acessibilidade e inclusão no mundo dos eSports e games",
+    source: "Guiaderodas",
+    date: "",
+    summary: "",
+    externalUrl: "https://guiaderodas.com/acessibilidade-e-inclusao-no-mundo-dos-esports-e-games/",
     hasInternalDetail: false,
   },
   {
-    id: "mgg-nohands",
-    title: "NoHands e a acessibilidade nos games",
-    source: "Millenium / MGG Brasil",
-    date: "23/09/2021",
-    summary: "Entrevista sobre a trajetória de Neto como streamer e a importância de compartilhar informações sobre acessibilidade.",
-    externalUrl: "https://br.millenium.gg/noticias/7715.html",
+    id: "meups",
+    title: "Na prática: como a acessibilidade nos jogos pode mudar vidas",
+    source: "MeuPlayStation",
+    date: "2023",
+    summary: "",
+    externalUrl: "https://meups.com.br/especiais/a-acessibilidade-nos-jogos-pode-mudar-vida/",
     hasInternalDetail: false,
   },
   {
-    id: "terra-gamers-pcd",
-    title: "Gamers PCD ganham protagonismo com lives",
-    source: "Terra / Game On",
-    date: "25/05/2021",
-    summary: "Vídeo sobre as experiências de Neto e Nerd Surdo com transmissões e acessibilidade nos jogos.",
-    externalUrl: "https://www.terra.com.br/gameon/videos/gamers-pcd-ganham-protagonismo-com-lives,9154581.html",
+    id: "xbox",
+    title: "Wakanda Streamers jogam as novidades de novembro no PC Game Pass em lives",
+    source: "Xbox Wire",
+    date: "2022",
+    summary: "",
+    externalUrl: "https://news.xbox.com/pt-br/2022/11/21/wakanda-streamers-jogam-as-novidades-de-novembro-no-pc-game-pass-em-lives/",
+    hasInternalDetail: false,
+  },
+  {
+    id: "mgn",
+    title: "De Pro Players a Streamers de Sucesso",
+    source: "MGN Magazine (Mundo Gamer Network)",
+    date: "4ª edição, set/2024, págs. 40–41",
+    summary: "Perfil coletivo de streamers PcD; conto a trajetória do NerdNews ao QuadStick e defendo jogos como socialização e narrativa, não só entretenimento.",
+    externalUrl: "https://mundogamer.network/en/magazine/mgn-magazine-4a-edicao",
+    hasInternalDetail: false,
+  },
+  {
+    id: "terra-protagonismo",
+    // TODO: conferir título no site antes de publicar.
+    title: "Protagonismo dos gamers PcD",
+    source: "Terra GameOn",
+    date: "",
+    summary: "",
+    externalUrl: "https://www.terra.com.br/gameon/videos/protagonismo-dos-gamers-pcd,9155732.html",
+    hasInternalDetail: false,
+  },
+  {
+    id: "terra-diversidade",
+    // TODO: conferir título no site antes de publicar.
+    title: "Universo gamer cresce a cada ano e abraça a diversidade",
+    source: "Terra GameOn",
+    date: "",
+    summary: "",
+    externalUrl: "https://www.terra.com.br/gameon/universo-gamer-cresce-a-cada-ano-e-abraca-a-diversidade,2270a319e36afe372018f4eea66956d78pex5lkc.html",
+    hasInternalDetail: false,
+  },
+  {
+    id: "terra-lives",
+    // TODO: conferir título no site antes de publicar.
+    title: "Diversidade nos games: gamers PcD ganham protagonismo com lives",
+    source: "Terra GameOn",
+    date: "",
+    summary: "",
+    externalUrl: "https://www.terra.com.br/gameon/diversidade-nos-games-gamers-pcd-ganham-protagonismo-com-lives,3f46edd805694fc01ef5ee77af32291d53f7oz5m.html",
+    hasInternalDetail: false,
+  },
+  {
+    id: "sbt-pcd",
+    // TODO: conferir título no site antes de publicar.
+    title: "PcD Streamers chega para dar visibilidade à comunidade",
+    source: "SBT Games",
+    date: "",
+    summary: "",
+    externalUrl: "https://tv.sbt.com.br/programas/variedades/sbt-games/noticia/189897-pcd-streamers-chega-para-dar-visibilidade-a-comunidade",
+    hasInternalDetail: false,
+  },
+  {
+    id: "uol-pcd",
+    // TODO: conferir título no site antes de publicar.
+    title: "Gamers com deficiência desabafam: há mais oportunidades, mas pouco acesso",
+    source: "UOL Start",
+    date: "2022",
+    summary: "",
+    externalUrl: "https://www.uol.com.br/start/ultimas-noticias/2022/01/08/gamers-com-deficiencia-desabafam-ha-mais-oportunidades-mas-pouco-acesso.htm",
+    hasInternalDetail: false,
+  },
+  {
+    id: "g1",
+    // TODO: conferir título no site antes de publicar.
+    title: "Atores promovem espetáculo para ajudar amigo tetraplégico em Ribeirão Preto",
+    source: "G1 Ribeirão Preto e Franca",
+    date: "",
+    summary: "",
+    externalUrl: "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/atores-promovem-espetaculo-para-ajudar-amigo-tetraplegico-em-ribeirao-preto-sp.ghtml",
     hasInternalDetail: false,
   },
 ];
@@ -87,86 +157,117 @@ export const articles: Article[] = [
 export const projects: Project[] = [
   {
     id: "1",
-    title: "NoHands Input Library",
-    slug: "nohands-input-library",
-    summary: "Biblioteca TypeScript/React para mapeamento de controle ocular e sopro/sucção (sip-and-puff) em jogos web.",
-    description: "Uma biblioteca de acessibilidade criada para facilitar a integração de dispositivos de entrada assistiva em jogos baseados em navegador. Desenvolvida em TypeScript puro, ela mapeia entradas de rastreadores oculares (eye tracking) e botões de sopro e sucção em ações configuráveis nos jogos, fornecendo também um overlay visual de feedback para calibragem em tempo real.",
-    techStack: ["TypeScript", "React", "Web APIs", "Gamepad API"],
-    githubUrl: "https://github.com/nohandsneto/nohands-input",
-    liveUrl: "https://nohands-input-demo.vercel.app",
-    category: "Acessibilidade",
-    accessibilityFeatures: ["Suporte total a controle por sopro e sucção", "Feedback por voz (screen reader friendly)", "Calibração visual de alto contraste", "Navegação por teclado redundante"],
-    imageUrl: "/images/project-nohands.jpg"
+    title: "autoCut",
+    slug: "autocut",
+    summary: "Ferramenta que transcreve lives longas e ajuda a selecionar os melhores candidatos a corte.",
+    description: "Transcreve lives longas com Whisper, organiza tempos por palavra e seleciona os melhores candidatos a corte para que a revisão seja feita por texto, sem rever a live inteira.",
+    techStack: ["Node.js", "TypeScript", "Whisper", "FFmpeg"],
+    githubUrl: "https://github.com/NETONoHands/autoCut",
+    category: "Outros",
+    accessibilityFeatures: [],
+    imageUrl: ""
   },
   {
     id: "2",
-    title: "Able Gamers BR Portal",
-    slug: "able-gamers-br",
-    summary: "Plataforma comunitária e repositório de recursos sobre acessibilidade nos jogos para desenvolvedores brasileiros.",
-    description: "Um portal de conteúdo construído com Next.js e integrado com Strapi para servir de referência sobre diretrizes de acessibilidade em jogos (Game Accessibility Guidelines) traduzidas e adaptadas para o contexto brasileiro. Contém guias práticos, análises de acessibilidade de lançamentos de games e fórum de suporte para desenvolvedores adaptarem seus títulos.",
-    techStack: ["Next.js", "Strapi", "TypeScript", "Jest", "CSS Modules"],
-    githubUrl: "https://github.com/nohandsneto/ablegamers-br",
-    liveUrl: "https://ablegamers.org.br",
-    category: "Games",
-    accessibilityFeatures: ["WCAG 2.1 AAA Compliant", "Leitor de tela otimizado", "Fontes dislexia-friendly integradas", "Ajuste de contraste dinâmico"],
-    imageUrl: "/images/project-ablegamers.jpg"
+    title: "autoEditor",
+    slug: "autoeditor",
+    summary: "Montagem de vídeos verticais a partir dos cortes selecionados, ainda em construção.",
+    description: "Pega os cortes selecionados e monta o vídeo vertical editado, com legenda queimada palavra a palavra, no máximo três palavras por linha e a palavra falada destacada em amarelo.",
+    techStack: ["Python", "FastAPI", "FFmpeg", "React", "TypeScript"],
+    githubUrl: "https://github.com/NETONoHands/autoEditor",
+    category: "Outros",
+    accessibilityFeatures: [],
+    imageUrl: ""
   },
   {
     id: "3",
-    title: "Accessible Gamer HUD",
-    slug: "accessible-gamer-hud",
-    summary: "Overlay customizável de stream que exibe comandos de acessibilidade em tempo real para os espectadores.",
-    description: "Ferramenta desenvolvida para streamers com deficiência que exibe na tela um HUD com as teclas pressionadas e comandos de voz ou controle ocular que estão sendo utilizados para jogar. Isso ajuda a educar o público sobre como pessoas PcD jogam competitivamente e cria uma experiência de transmissão mais engajadora.",
-    techStack: ["React", "Node.js", "Socket.io", "Web Audio API"],
-    githubUrl: "https://github.com/nohandsneto/gamer-hud",
-    category: "Acessibilidade",
-    accessibilityFeatures: ["Controles redimensionáveis", "Contrastes dinâmicos baseados no jogo de fundo", "Sintetizador de voz integrado para relatar comandos ativos"],
-    imageUrl: "/images/project-hud.jpg"
+    title: "Site do Pokémon",
+    slug: "site-pokemon",
+    summary: "Pokédex da Geração 1 feita em dupla durante o onboarding de estágio na Aceleradora Ágil.",
+    description: "Criamos uma Pokédex da Geração 1 em dupla com Peu Wantuir no onboarding do meu estágio na Aceleradora Ágil. Empolgamos e detalhamos o projeto além do pedido inicial.",
+    techStack: ["React", "TypeScript", "Vite", "Node.js", "Express"],
+    githubUrl: "https://github.com/NETONoHands/exercicio-pokemon-types",
+    category: "Web",
+    accessibilityFeatures: [],
+    imageUrl: ""
   },
   {
     id: "4",
-    title: "QuebraDev Site Oficial",
-    slug: "quebradev-site",
-    summary: "Remodelagem acessível da plataforma do coletivo de tecnologia das periferias do Brasil.",
-    description: "Projeto de reestruturação do site do podcast QuebraDev. O foco principal foi tornar todo o acervo de episódios, transcrições e artigos 100% navegável por pessoas com diferentes deficiências, além de otimizar a performance para conexões de baixa velocidade em dispositivos móveis populares.",
-    techStack: ["Next.js", "Vanilla CSS", "TypeScript", "Node.js"],
-    githubUrl: "https://github.com/nohandsneto/quebradev-web",
-    liveUrl: "https://quebradev.com.br",
+    title: "App de previsão do tempo",
+    slug: "weather-app",
+    summary: "Aplicativo de previsão do tempo desenvolvido em JavaScript.",
+    description: "Aplicativo de previsão do tempo desenvolvido em JavaScript.",
+    techStack: ["JavaScript"],
+    githubUrl: "https://github.com/NETONoHands/weather-app",
     category: "Web",
-    accessibilityFeatures: ["Transcrições completas de episódios com controle de playback acelerado", "Leve e otimizado para navegadores antigos", "Textos em linguagem simples (plain language)"],
-    imageUrl: "/images/project-quebradev.jpg"
+    accessibilityFeatures: [],
+    imageUrl: ""
+  },
+  {
+    id: "5",
+    title: "Planilhas que viravam sistema",
+    slug: "planilhas-sistema",
+    summary: "Dashboard e controles financeiros construídos antes da minha transição para programação.",
+    description: "Exposição das planilhas que construí antes de programar: dashboard de vendas de 17 lojas em 3 regiões, acompanhamento diário de vendas, KPI e scorecard que decidia premiação de gerentes, e controle financeiro e fluxo de caixa com projeção das parcelas de cartão mês a mês. A atualização mensal, com 20 a 40 mil linhas por loja, travava o computador por 7 a 10 minutos.",
+    techStack: ["Planilhas", "Dashboard", "KPIs", "Fluxo de caixa"],
+    category: "Outros",
+    accessibilityFeatures: [],
+    imageUrl: ""
   }
 ];
 
 const liveSchedule: LiveScheduleItem[] = [
-  { id: "s1", dayOfWeek: "Terça-feira", time: "19:00 - 21:00", platform: "Twitch", url: "https://twitch.tv/NoHandsNETO", topic: "Desenvolvimento Web Acessível & Live Coding" },
-  { id: "s2", dayOfWeek: "Quinta-feira", time: "19:00 - 22:00", platform: "Twitch", url: "https://twitch.tv/NoHandsNETO", topic: "Gameplay com Acessibilidade Ocular & Sip-and-Puff" },
-  { id: "s3", dayOfWeek: "Sábado", time: "15:00 - 18:00", platform: "Twitch / YouTube", url: "https://youtube.com/@NoHandsNETO", topic: "Bate-papo PcD, Able Gamers BR & Entrevistas" }
+  { id: "s1", dayOfWeek: "Todo dia", time: "18h - 21h", platform: "YouTube e Twitch", url: "https://www.youtube.com/@NoHandsNETO", topic: "Horário permanente" }
 ];
 
 const accordionContent: PlatformContent[] = [
   {
-    platform: "Twitch (Lives Recentes)",
-    icon: "twitch",
+    platform: "Já joguei",
+    icon: "youtube",
     items: [
-      { id: "t1", title: "Jogando Elden Ring usando controle ocular e sopro! Desafio completo", date: "22/06/2026", url: "https://twitch.tv/videos/mock1", durationOrDetail: "2h 45m" },
-      { id: "t2", title: "Live coding: Criando componentes Next.js com WCAG AAA do zero", date: "20/06/2026", url: "https://twitch.tv/videos/mock2", durationOrDetail: "3h 10m" },
-      { id: "t3", title: "Review de acessibilidade: O novo controle da Sony / Access Controller", date: "17/06/2026", url: "https://twitch.tv/videos/mock3", durationOrDetail: "1h 55m" },
-      { id: "t4", title: "Bate-papo: O cenário de eSports para pessoas PcD no Brasil", date: "15/06/2026", url: "https://twitch.tv/videos/mock4", durationOrDetail: "2h 15m" },
-      { id: "t5", title: "Jogando Forza Motorsport com recursos de acessibilidade para cegos", date: "12/06/2026", url: "https://twitch.tv/videos/mock5", durationOrDetail: "3h 05m" }
+      { id: "valorant", title: "Valorant — lives jogando com a boca", date: "", url: "https://www.youtube.com/playlist?list=PLR6rmcE5-3sVwKe6TdfOX9vh4Hs2UyH5f" },
+      { id: "hearthstone", title: "HearthStone — lives jogando com a boca", date: "", url: "https://www.youtube.com/playlist?list=PLZmiFP4OrzRs" },
+      { id: "gta-v", title: "GTA V — lives jogando com a boca", date: "", url: "https://www.youtube.com/playlist?list=PLcf50j4ISfdM" },
+      { id: "pokemon-fire-red", title: "Pokémon Fire Red — série com a boca, até a Elite 4", date: "", url: "https://www.youtube.com/playlist?list=PLKb7Tn0nZJrc" },
+      { id: "disco-elysium", title: "Disco Elysium — lives jogando com a boca", date: "", url: "https://www.youtube.com/playlist?list=PLR6rmcE5-3sVocpigVBVCtk8Uabw8_Ap7" }
     ]
   },
   {
-    platform: "YouTube (Vídeos e Tutoriais)",
-    icon: "youtube",
+    platform: "Inglês sem gramática travada",
+    icon: "english",
     items: [
-      { id: "youtube-channel", title: "Visitar o canal do YouTube", date: "", url: "https://youtube.com/@NoHandsNETO" }
+      // TODO: linkar https://www.youtube.com/playlist?list=PLOOo1hsNCQgs quando tiver vídeos.
+      { id: "english-construction", title: "Correções de vestibular/ENEM e dicas de inglês estão a caminho", date: "", url: "", isConstruction: true }
     ]
   },
   {
     platform: "Artigos e Matérias",
     icon: "article",
     items: articles.map(({ id, title, date, externalUrl }) => ({ id, title, date, url: externalUrl }))
+  },
+  {
+    platform: "Vídeos e participações",
+    icon: "youtube",
+    items: [
+      { id: "jf-legend", title: "Pessoas com Deficiência Podem e Devem Jogar! Conheça os Controles Adaptados — JF Legend", date: "", url: "https://www.youtube.com/watch?v=kVckrCu6bnM" },
+      { id: "predator", title: "Batalha de Influenciadores — Cidão x Neto (No Hands) — Predator Gaming BR", date: "", url: "https://www.youtube.com/watch?v=SxayeHVy-QQ&list=PLUOPZQCg07vb90BK40XCJuUqRbsRwTSLS&index=4" },
+      // TODO: conferir título no site antes de publicar.
+      { id: "ablegamers-especial", title: "LIVE ESPECIAL PARA ABLEGAMERS BRASIL! Feat. Firmezinha e NoHandsNETO", date: "", url: "https://www.youtube.com/watch?v=0JsqRs_rbR8" },
+      // TODO: conferir título no site antes de publicar.
+      { id: "lais-souza", title: "Esse controle me fez voltar a jogar videogame — Laís Souza", date: "", url: "https://www.youtube.com/watch?v=UlCspIaNt9A" },
+      // TODO: conferir título no site antes de publicar.
+      { id: "terra-video", title: "Diversidade nos games: Gamers PCD ganham protagonismo com lives — Terra", date: "", url: "https://www.youtube.com/watch?v=7BeNrwa9oDo" },
+      // TODO: conferir título no site antes de publicar.
+      { id: "gaules", title: "Gaules doa 10 mil reais para streamer PcD (NoHandsNETO) — Cortes do Gaules", date: "", url: "https://www.youtube.com/watch?v=Unb65GODomM" }
+    ]
+  },
+  {
+    platform: "Conversas e podcasts",
+    icon: "podcast",
+    items: [
+      // TODO: popular quando o Manuel passar os links dos podcasts.
+      { id: "podcasts-construction", title: "Conversas e podcasts estão a caminho", date: "", url: "", isConstruction: true }
+    ]
   }
 ];
 

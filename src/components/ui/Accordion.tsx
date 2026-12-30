@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { getAccordionContent, PlatformContent } from "../../services/api";
+import EmConstrucao from "./EmConstrucao";
 import styles from "./Accordion.module.css";
 
 export default function Accordion() {
@@ -95,22 +96,31 @@ export default function Accordion() {
               <ul className={styles.contentList}>
                 {section.items.map((item) => (
                   <li key={item.id}>
-                    <a
-                      href={item.url}
-                      target={item.url.startsWith("http") ? "_blank" : "_self"}
-                      rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className={styles.contentLink}
-                    >
-                      <span className={styles.itemTitle}>{item.title}</span>
-                      <div className={styles.itemMeta}>
-                        <span className={styles.date}>{item.date}</span>
-                        {item.durationOrDetail && (
-                          <span className={styles.detailTag} aria-label={`Duração ou detalhe: ${item.durationOrDetail}`}>
-                            {item.durationOrDetail}
-                          </span>
-                        )}
-                      </div>
-                    </a>
+                    {item.isConstruction ? (
+                      <EmConstrucao
+                        title={section.platform === "Inglês sem gramática travada" ? "Estamos arrumando o inglês" : "Estamos arrumando aqui"}
+                        text={section.platform === "Inglês sem gramática travada"
+                          ? "Correções de questões de vestibular/ENEM e dicas de inglês estão a caminho."
+                          : "Fofão e Venelope estão supervisionando a obra. Volta já já que vai ter coisa boa aqui."}
+                      />
+                    ) : (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.contentLink}
+                      >
+                        <span className={styles.itemTitle}>{item.title}</span>
+                        <div className={styles.itemMeta}>
+                          {item.date && <span className={styles.date}>{item.date}</span>}
+                          {item.durationOrDetail && (
+                            <span className={styles.detailTag} aria-label={`Duração ou detalhe: ${item.durationOrDetail}`}>
+                              {item.durationOrDetail}
+                            </span>
+                          )}
+                        </div>
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -9,12 +9,12 @@ interface PortfolioGridProps {
   projects: Project[];
 }
 
-type CategoryFilter = "Todos" | "Acessibilidade" | "Games" | "Web";
+type CategoryFilter = "Todos" | "Acessibilidade" | "Games" | "Web" | "Outros";
 
 export default function PortfolioGrid({ projects }: PortfolioGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("Todos");
 
-  const categories: CategoryFilter[] = ["Todos", "Acessibilidade", "Games", "Web"];
+  const categories: CategoryFilter[] = ["Todos", "Acessibilidade", "Games", "Web", "Outros"];
 
   const filteredProjects = selectedCategory === "Todos"
     ? projects

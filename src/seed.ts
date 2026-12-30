@@ -1,18 +1,12 @@
 import type { Payload } from 'payload'
 import { articles, projects } from './services/api'
 
-const services = [
-  { name: 'Básico', price: 100, order: 1 },
-  { name: 'Intermediário', price: 220, order: 2 },
-  { name: 'Avançado', price: 450, order: 3 },
-]
-
 const toIsoDate = (value: string) => {
   const [day, month, year] = value.split('/')
   return `${year}-${month}-${day}T00:00:00.000Z`
 }
 
-async function exists(payload: Payload, collection: 'projects' | 'articles' | 'services', field: string, value: string) {
+async function exists(payload: Payload, collection: 'projects' | 'articles', field: string, value: string) {
   const { totalDocs } = await payload.count({ collection, where: { [field]: { equals: value } } })
   return totalDocs > 0
 }
@@ -52,12 +46,6 @@ export async function seed(payload: Payload): Promise<void> {
         externalUrl: article.externalUrl,
       },
     })
-    created++
-  }
-
-  for (const service of services) {
-    if (await exists(payload, 'services', 'name', service.name)) continue
-    await payload.create({ collection: 'services', data: { ...service, type: 'setup' } })
     created++
   }
 

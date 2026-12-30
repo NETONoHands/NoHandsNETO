@@ -32,7 +32,7 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Serviços", path: "/servicos" },
+    { name: "O que faço", path: "/servicos" },
     { name: "Quem?", path: "/quem" },
     { name: "Conteúdo", path: "/conteudo" },
     { name: "Portfólio", path: "/portfolio" },

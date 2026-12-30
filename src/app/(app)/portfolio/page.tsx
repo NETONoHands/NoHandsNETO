@@ -1,11 +1,12 @@
 import React from "react";
+import Link from "next/link";
 import { getProjects } from "@/services/cms";
 import PortfolioGrid from "@/components/ui/PortfolioGrid";
 
 export const metadata = {
   title: "Portfólio de Projetos | NoHandsNETO",
   description:
-    "Explore os projetos desenvolvidos pelo Neto (NoHandsNETO). Softwares, bibliotecas open-source e overlays criados com foco em acessibilidade e código moderno.",
+    "Explore os projetos desenvolvidos pelo Neto (NoHandsNETO): ferramentas, aplicações web e sistemas construídos em diferentes etapas da trajetória.",
 };
 
 export const revalidate = 60;
@@ -25,6 +26,10 @@ export default async function Portfolio() {
 
       {/* Renders the interactive, filtered grid */}
       <PortfolioGrid projects={projects} />
+      <section style={{ marginTop: "4rem", textAlign: "center" }}>
+        <h2>Tem uma ideia? Manda pra mim</h2>
+        <Link href="/contato" className="btn-primary">Conversar</Link>
+      </section>
     </div>
   );
 }

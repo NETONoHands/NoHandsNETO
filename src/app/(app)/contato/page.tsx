@@ -81,7 +81,7 @@ export default function Contato() {
   const socialContacts = [
     { name: "Twitch", url: "https://twitch.tv/NoHandsNETO", label: "Twitch: NoHandsNETO", icon: "🎮" },
     { name: "YouTube", url: "https://youtube.com/@NoHandsNETO", label: "YouTube: NoHandsNETO", icon: "📺" },
-    { name: "GitHub", url: "https://github.com/nohandsneto", label: "GitHub: nohandsneto", icon: "💻" },
+    { name: "GitHub", url: "https://github.com/NETONoHands", label: "GitHub: NETONoHands", icon: "💻" },
     { name: "LinkedIn", url: "https://linkedin.com/in/nohandsneto", label: "LinkedIn: nohandsneto", icon: "👔" },
     { name: "Twitter/X", url: "https://twitter.com/nohandsneto", label: "Twitter: @nohandsneto", icon: "🐦" },
   ];
@@ -90,8 +90,7 @@ export default function Contato() {
     <div className={styles.container}>
       <h1 className={styles.title}>Vamos Conversar?</h1>
       <p className={styles.introText}>
-        Entre em contato para consultorias de acessibilidade digital, palestras em eventos, parcerias de streaming ou
-        apenas para bater um papo.
+        Entre em contato para conversar sobre tecnologia, acessibilidade, streaming, ideias ou apenas para bater um papo.
       </p>
 
       {submitted ? (

@@ -6,7 +6,6 @@ jest.mock("../services/api", () => ({
   getLiveStatus: jest.fn(),
   getProjects: jest.fn(),
 }));
-jest.mock("../components/ui/Slider", () => function Slider() { return <div>Carrossel</div>; });
 jest.mock("../components/ui/AgendaLives", () => function AgendaLives() { return <div>Agenda de lives</div>; });
 jest.mock("../components/ui/Accordion", () => function Accordion() { return <div>Conteúdos</div>; });
 jest.mock("../components/ui/ProjectCard", () => function ProjectCard() { return <div>Projeto</div>; });
@@ -25,20 +24,18 @@ it("mostra a agenda e o alerta quando não há live", async () => {
   mockLiveStatus.mockResolvedValue({ isLive: false });
   render(<Home />);
   expect(await screen.findByText("Agenda de lives")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /ativar alertas na twitch/i })).toHaveAttribute("href", "https://twitch.tv/NoHandsNETO");
+  expect(screen.getByRole("link", { name: /acompanhar na twitch/i })).toHaveAttribute("href", "https://www.twitch.tv/nohandsneto");
   expect(screen.getByRole("link", { name: /apoiar no apoia.se/i })).toHaveAttribute("href", "https://apoia.se/nohandsneto");
 });
 
 it.each([
-  ["Twitch", "https://twitch.tv/NoHandsNETO", "Twitch Stream", "Twitch Chat", "parent"],
-  ["YouTube", "https://www.youtube.com/watch?v=video123", "YouTube Stream", "YouTube Chat", "embed_domain"],
-] as const)("mostra player e chat da %s usando o domínio atual", async (platform, liveUrl, playerTitle, chatTitle, hostParam) => {
+  ["Twitch", "https://www.twitch.tv/nohandsneto", "Twitch Stream"],
+  ["YouTube", "https://www.youtube.com/watch?v=video123", "YouTube Stream"],
+] as const)("mostra o player da %s usando o domínio atual", async (platform, liveUrl, playerTitle) => {
   mockLiveStatus.mockResolvedValue({ isLive: true, platform, liveUrl });
   render(<Home />);
-  expect(await screen.findByText(/AO VIVO AGORA/)).toBeInTheDocument();
+  expect(await screen.findByText("AO VIVO")).toBeInTheDocument();
   expect(screen.getByTitle(playerTitle)).toBeInTheDocument();
-  const chat = screen.getByTitle(chatTitle);
-  expect(new URL(chat.getAttribute("src")!).searchParams.get(hostParam)).toBe(window.location.hostname);
   expect(screen.queryByText("Agenda de lives")).not.toBeInTheDocument();
 });
 

@@ -4,6 +4,27 @@
   gap: 2rem;
 }
 
+.title {
+  margin: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.schedule {
+  margin: 0;
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.channelLinks {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 /* Countdown dashboard card */
 .countdownCard {
   background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);

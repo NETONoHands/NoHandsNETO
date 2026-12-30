@@ -10,6 +10,7 @@ import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
 import { Articles } from './collections/Articles'
 import { Services } from './collections/Services'
+import { migrations } from './migrations'
 import { seed } from './seed'
 
 const filename = fileURLToPath(import.meta.url)
@@ -29,6 +30,8 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    migrationDir: path.resolve(dirname, 'migrations'),
+    prodMigrations: migrations,
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },

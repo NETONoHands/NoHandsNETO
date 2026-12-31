@@ -38,7 +38,7 @@ export default buildConfig({
   }),
   sharp,
   onInit: async (payload) => {
-    if (process.env.PAYLOAD_SEED === 'true') await seed(payload)
+    if (process.env.PAYLOAD_SEED === 'true' && process.env.NEXT_PHASE !== 'phase-production-build') await seed(payload)
   },
   plugins: [],
 })
